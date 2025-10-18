@@ -103,7 +103,7 @@ AUTH_PASSWORD_VALIDATORS = [
 
 LOGIN_URL = 'auth:login'
 LOGOUT_REDIRECT_URL = 'auth:login'
-LOGIN_REDIRECT_URL = '/'
+LOGIN_REDIRECT_URL = 'home'
 REGISTER_URL = 'auth:register'
 
 # Internationalization
@@ -129,7 +129,7 @@ STATICFILES_DIRS = [
 
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 
-MEDIA_URL = '/media/'
+MEDIA_URL = 'media/'
 
 MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
 

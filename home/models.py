@@ -84,7 +84,7 @@ class Blog(models.Model):
 class Contact(models.Model):
     phone = models.CharField(max_length=50)
     email = models.EmailField()
-    addres = models.CharField(max_length=200)
+    address = models.CharField(max_length=200)
     
     class Meta:
         verbose_name = "Contact"

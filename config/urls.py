@@ -22,7 +22,7 @@ from home.views import home, about_us, listings, blog, single_blog, contact
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path("", include("home.urls")),
+    path("", include("home.urls"), name='home'),
     path('auth/', include("accounts.urls")),
 ]
 

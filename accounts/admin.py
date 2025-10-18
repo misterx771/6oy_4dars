@@ -2,18 +2,21 @@ from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin
 from .models import CustomUser
 
-@admin.register(CustomUser)
 class CustomUserAdmin(UserAdmin):
-    model = CustomUser
-
-    fieldsets = UserAdmin.fieldsets + (
-        ("Qo'shimcha ma'lumotlar", {"fields": ("phone", "profession")}),
+    model = CustomUser()
+    list_display = ("phone", "email", "first_name", "last_name", "is_staff")
+    fieldsets = (
+        (None, {"fields": ("phone", "email", "password")}),
+        ("Personal info", {"fields": ("first_name", "last_name", "profession", "image")}),
+        ("Permissions", {"fields": ("is_active", "is_staff", "is_superuser", "groups", "user_permissions")}),
     )
-
-    add_fieldsets = UserAdmin.add_fieldsets + (
-        ("Qo'shimcha ma'lumotlar", {"fields": ("phone", "profession")}),
+    add_fieldsets = (
+        (None, {
+            "classes": ("wide",),
+            "fields": ("phone", "email", "password1", "password2", "is_staff", "is_active"),
+        }),
     )
+    search_fields = ("phone", "email")
+    ordering = ("phone",)
 
-    list_display = ["phone", "fullname", "email", "is_staff", "is_active"]
-    search_fields = ["phone", "fullname", "email"]
-    ordering = ["phone"]
+admin.site.register(CustomUser, CustomUserAdmin)
